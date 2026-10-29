@@ -4,4 +4,5 @@ export type Documentos = {
      descricao: string, 
      tipo: string, 
      caminho: string,
+     tamanho: string
 };
