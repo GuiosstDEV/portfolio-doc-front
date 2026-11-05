@@ -4,6 +4,7 @@ import { useState } from "react";
 import type { FormEvent } from "react";
 import { documentosService } from "@/services/documentosService";
 import type { Documentos } from "@/domain/documentos";
+import { http } from "@/lib/http";
 
 export default function CadastroPage() {
     const [nome, setNome] = useState("");
@@ -72,4 +73,5 @@ export default function CadastroPage() {
 
 
     )
+  
 }
