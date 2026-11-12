@@ -70,7 +70,14 @@ export default function DocumentosLista() {
                             <td>{m.tipo}</td>
                             <td>{m.tamanho}</td>
                             <td>{m.caminho}</td>
+
+                            <td>
+                                <button onClick = {()=>editar(m.id)}>EDITAR </button>
+                                <button onClick = {()=deletar(m.id)}> EXLUIR</button>
+
+                            </td>
                         </tr>
+
                     ))}
 
                 </tbody>
