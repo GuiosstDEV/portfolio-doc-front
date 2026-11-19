@@ -24,11 +24,13 @@ export default function DocumentosLista() {
         router.push("/cadastro");
     }
 
-    const editar = async (id: number) => {
-        router.push(`/edicao?/${id}`);
+    const editar = async (id: number | string | undefined) => {
+        if (id === undefined) return;
+        router.push(`/edicao?id=${id}`);
     }
 
-    const deletar = async () => {
+    const deletar = async (id: number | string | undefined) => {
+        if (id === undefined) return;
         const acao = confirm("Deseja realmente excluir este documento?");
         if (!acao) return;
         try {
@@ -56,6 +58,7 @@ export default function DocumentosLista() {
                         <th className="px-4 py-3 text-left-sm font-semibold text-gray-700">Nome</th>
                         <th className="px-4 py-3 text-left-sm font-semibold text-gray-700">Descrição</th>
                         <th className="px-4 py-3 text-left-sm font-semibold text-gray-700">tipo</th>
+                        <th className="px-4 py-3 text-left-sm font-semibold text-gray-700">Tamanho</th>
                         <th className="px-4 py-3 text-left-sm font-semibold text-gray-700">Caminho</th>
                         <th className="px-4 py-3 text-left-sm font-semibold text-gray-700">Ação</th>
                     </tr>
@@ -72,9 +75,13 @@ export default function DocumentosLista() {
                             <td>{m.caminho}</td>
 
                             <td>
-                                <button onClick = {()=>editar(m.id)}>EDITAR </button>
-                                <button onClick = {()=deletar(m.id)}> EXLUIR</button>
-
+                                <button onClick = {()=>editar(m.id)}
+                                    type="submit"
+                                    className="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded"
+                                    >EDITAR </button>
+                                <button onClick = {()=>deletar(m.id)}
+                                    className="bg-red-500 hover:bg-red-700 text-white font-bold py-2 px-4 rounded"
+                                    >EXCLUIR</button>
                             </td>
                         </tr>
 
